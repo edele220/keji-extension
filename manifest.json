@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "课记 · 视频学习复盘",
+  "version": "0.5.0",
+  "description": "在已启用的课程网页记卡点，跨站复盘，本机保存。",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "课记 · 打开视频复盘"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "core.js",
+      "style.js",
+      "background.js"
+    ]
+  },
+  "side_panel": {
+    "default_path": "view.html"
+  },
+  "sidebar_action": {
+    "default_title": "课记",
+    "default_panel": "view.html",
+    "open_at_install": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "keji-review@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

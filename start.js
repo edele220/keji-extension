@@ -1,0 +1,2 @@
+'use strict';
+const sheet=new CSSStyleSheet();sheet.replaceSync(globalThis.KJ_STYLE+'\nhtml,body,#keji{margin:0;min-height:100%;background:#f8faf9}html[data-keji-tone=dark],html[data-keji-tone=dark] body,html[data-keji-tone=dark] #keji{background:#15241e}');document.adoptedStyleSheets=[sheet];globalThis.KJ_UI(document.getElementById('keji'),{mode:new URLSearchParams(location.search).has('center')?'center':'panel'});
